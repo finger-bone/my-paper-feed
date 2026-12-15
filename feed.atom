@@ -2,322 +2,587 @@
 <feed xmlns="http://www.w3.org/2005/Atom">
     <id>https://github.com/finger-bone/my-paper-feed</id>
     <title>LLM Acceleration Papers Weekly</title>
-    <updated>2026-12-04T14:57:40.000Z</updated>
+    <updated>2026-08-11T00:00:00.000Z</updated>
     <generator>paper-feed</generator>
     <link rel="alternate" href="https://github.com/finger-bone/my-paper-feed"/>
     <subtitle>每周精选大模型推理/训练加速相关论文</subtitle>
     <rights>All rights reserved 2026</rights>
     <entry>
-        <title type="html"><![CDATA[Run Exact, Rest Compressed: Slot-Efficient Recurrent State Caching for Hybrid LLM Serving]]></title>
-        <id>https://arxiv.org/abs/2612.07603</id>
-        <link href="https://arxiv.org/abs/2612.07603"/>
-        <updated>2026-12-04T14:57:40.000Z</updated>
-        <summary type="html"><![CDATA[Hybrid language models replace most attention layers with linear-attention or state-space layers that carry a fixed-size recurrent state. In serving, this state is the scarce resource: prefix caching needs copies of it, and engines either reserve several full-precision state slots per request, which caps concurrency while memory sits idle, or compress the running state, which costs up to 11 points of reasoning accuracy. We show that this dilemma comes from giving one precision to two different u]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Hybrid language models replace most attention layers with linear-attention or state-space layers that carry a fixed-size recurrent state. In serving, this state is the scarce resource: prefix caching needs copies of it, and engines either reserve several full-precision state slots per request, which caps concurrency while memory sits idle, or compress the running state, which costs up to 11 points of reasoning accuracy. We show that this dilemma comes from giving one precision to two different uses of the state. A running state is rewritten at every token, so its rounding errors accumulate in proportion to a head's memory length; a resting state, held as a snapshot or a cached prefix, is rounded once, and we prove that the recurrence contracts this error and bounds it per output channel when the state is quantized along its value axis. StateTier therefore runs exact and rests compressed: each request owns a single fp32 running state, every resting copy is an int8 checkpoint allocated on demand, and one elastic memory pool is shared by running states, checkpoints and the KV cache. On production hybrid models from two architecture families, StateTier preserves fp32 accuracy and delivers up to 2.2x the serving throughput of the best exact configuration of SGLang, with no calibration data and no memory split to tune.</p>
-<p><strong>Categories:</strong> cs.LG, cs.CL, cs.DC</p>
+        <title type="html"><![CDATA[KTransformers-FineTune: Beyond Offload with Layout-Aware and Schedule-Optimized Heterogeneous MoE Fine-Tuning]]></title>
+        <id>https://arxiv.org/abs/2612.13730</id>
+        <link href="https://arxiv.org/abs/2612.13730"/>
+        <updated>2026-08-11T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE execution. KT-FT combines a layout-aware memory engine with skew-tolerant scheduling to ]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Fine-tuning trillion-parameter Mixture-of-Experts (MoE) models locally is essential for privacy-sensitive adaptation, but existing GPU-CPU offloading systems are bottlenecked by PCIe bandwidth and memory bloat in sparse MoE fine-tuning. We present KTransformers-FineTune (KT-FT), a heterogeneous fine-tuning system that replaces offloading with co-compute, turning the host CPU into an active participant in MoE execution. KT-FT combines a layout-aware memory engine with skew-tolerant scheduling to eliminate repacking overheads, sustain efficient CPU execution, and avoid out-of-memory failures at long context lengths. To further improve utility under tight GPU memory budgets, KT-FT introduces LoRA Experts, which use residual VRAM to accelerate convergence and improve final model quality. Across frontier MoE models, KT-FT delivers 4.0 to 16.1 times the fine-tuning throughput of prior offloading systems and scales to 128K-token contexts without OOMs. It also enables the fine-tuning of the 671B-parameter DeepSeek model with a 2K-token context in BF16 precision using merely 10 GB of GPU VRAM alongside the host CPU. As a drop-in backend for existing fine-tuning stacks, KT-FT has already seen adoption in open-source communities, small- and medium-sized enterprises, and foundation-model teams, making privacy-preserving adaptation of trillion-parameter MoE models practical and cost-effective.</p>
 <p><strong>Relevance:</strong> 9/10</p>
-<p><a href="https://arxiv.org/pdf/2612.07603">PDF</a> | <a href="https://arxiv.org/abs/2612.07603">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.13730">PDF</a> | <a href="https://arxiv.org/abs/2612.13730">arXiv</a></p>]]></content>
         <author>
-            <name>Runguo Li</name>
+            <name>Peilin Li</name>
         </author>
         <author>
-            <name>Dezhen Lu</name>
+            <name>Xingxing Hao</name>
         </author>
         <author>
-            <name>Lingxiang Gao</name>
+            <name>Hongtao Chen</name>
         </author>
-        <category label="cs.LG" term="cs.LG"/>
-        <category label="cs.CL" term="cs.CL"/>
-        <category label="cs.DC" term="cs.DC"/>
-        <published>2026-12-04T14:57:40.000Z</published>
+        <author>
+            <name>Weiyu Xie</name>
+        </author>
+        <author>
+            <name>Yaowei Zheng</name>
+        </author>
+        <author>
+            <name>Bowen Wu</name>
+        </author>
+        <author>
+            <name>Yujie Yang</name>
+        </author>
+        <author>
+            <name>Huanming Shen</name>
+        </author>
+        <author>
+            <name>Qingliang Ou</name>
+        </author>
+        <author>
+            <name>Boxin Zhang</name>
+        </author>
+        <author>
+            <name>Jingqi Tang</name>
+        </author>
+        <author>
+            <name>Ziwei Yuan</name>
+        </author>
+        <author>
+            <name>Dongdong Kuang</name>
+        </author>
+        <author>
+            <name>Zhangchi Feng</name>
+        </author>
+        <author>
+            <name>Jiaheng Dai</name>
+        </author>
+        <author>
+            <name>Qianrui Yang</name>
+        </author>
+        <author>
+            <name>Jianwei Dong</name>
+        </author>
+        <author>
+            <name>Shaoyuan Chen</name>
+        </author>
+        <author>
+            <name>Jiahao Wang</name>
+        </author>
+        <author>
+            <name>Yaochen Han</name>
+        </author>
+        <author>
+            <name>Yuening Zhu</name>
+        </author>
+        <author>
+            <name>Jiaqi Liao</name>
+        </author>
+        <author>
+            <name>Xianglin Chen</name>
+        </author>
+        <author>
+            <name>Zhiyuan Ai</name>
+        </author>
+        <author>
+            <name>Yongwei Wu</name>
+        </author>
+        <author>
+            <name>Mingxing Zhang</name>
+        </author>
+        <published>2026-08-11T00:00:00.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[KEEP: Dynamic Expert Sparsification for Mixture-of-Experts Models]]></title>
-        <id>https://arxiv.org/abs/2611.36547</id>
-        <link href="https://arxiv.org/abs/2611.36547"/>
-        <updated>2026-11-26T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Expert pruning, the process of removing a subset of routed experts from a Mixture-of-Experts (MoE) model, is a popular way to reduce the size of MoE models. However, currently, state-of-the-art methods fail to push beyond the 50% sparsity mark without significant accuracy degradation. Specifically, past this mark, models usually become task-specific or collapse in accuracy. In this paper, we show that this accuracy degradation is linked to their pruning objective being static, that is, independe]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Expert pruning, the process of removing a subset of routed experts from a Mixture-of-Experts (MoE) model, is a popular way to reduce the size of MoE models. However, currently, state-of-the-art methods fail to push beyond the 50% sparsity mark without significant accuracy degradation. Specifically, past this mark, models usually become task-specific or collapse in accuracy. In this paper, we show that this accuracy degradation is linked to their pruning objective being static, that is, independent of the specific user prompt. We find that expert importance is concentrated within individual prompts but varies across prompts, domains, and between prefill and decoding. Motivated by this observation, we propose KEEP, which dynamically selects experts for each request. KEEP runs prefill on the full model and uses its routing information with a lightweight, offline-calibrated linear predictor to select the experts retained for decoding. Furthermore, we co-design a serving engine that places the kept set across GPU, host memory and disk, so that decoding never reads from disk. We show that KEEP can successfully push beyond the 50% sparsity barrier while remaining accurate and being deployable: across three MoEs from 35B to 749B parameters, KEEP retains geq99% of dense accuracy at 50% sparsity and 90-97% at 75%, outperforming static pruning methods. Across devices and models, KEEP enables decoding fully on GPU or GPU+host where this was previously not possible, and increases decoding throughput by up to 3times compared to specialized MoE serving engines such as FreeToken, as well as the widely adopted llama.cpp. Code is available at https://github.com/IST-DASLab/keep-engine</p>
+        <title type="html"><![CDATA[Multi-LoRA Training: Synchronization Is All Devices Don't Need]]></title>
+        <id>https://arxiv.org/abs/2612.15016</id>
+        <link href="https://arxiv.org/abs/2612.15016"/>
+        <updated>2026-12-09T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Concurrent LoRA fine-tuning multiplexes independent tenant sessions over a shared model, yet existing multi-LoRA systems across GPUs stall on online workloads. Pipeline parallelism leaves bubbles from heavy vocabulary projection on the final stage and varying sequence lengths, while sharded data parallelism blocks fast GPUs at layer barriers. However, because the shared backbone stays frozen and tenant adapters are independent, each GPU can run batches without synchronizing with peers.
+  We pres]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Concurrent LoRA fine-tuning multiplexes independent tenant sessions over a shared model, yet existing multi-LoRA systems across GPUs stall on online workloads. Pipeline parallelism leaves bubbles from heavy vocabulary projection on the final stage and varying sequence lengths, while sharded data parallelism blocks fast GPUs at layer barriers. However, because the shared backbone stays frozen and tenant adapters are independent, each GPU can run batches without synchronizing with peers.
+  We present MintZero, an asynchronous multi-LoRA system that eliminates collective communication across GPUs. Each GPU reads base shards from peers without peer participation during compute and offloads compact adapter gradients to host shared memory after each microbatch. Any idle GPU can run any ready session's next microbatch while the host CPU runs optimizer updates asynchronously. While preserving step order per session, MintZero packs requests of varying lengths into multi-LoRA batches for bounded GPU queues and steals tail batches for idle GPUs. Across Qwen3.5-9B and Qwen3.8-27B, MintZero reaches 1.00x-1.06x FSDP2 throughput when running one session. In concurrent training, MintZero outperforms FSDP2 by up to 1.90x when requests have one sample per GPU and by up to 5.58x with fewer samples than GPUs. Across both regimes, it reaches 1.04x-1.45x the throughput of FSDP2 equipped with multi-LoRA batching and asynchronous host optimization. Removing the step barrier yields 1.08x-1.39x the concurrent throughput of ODC adapted to LoRA with overlapped host optimization. MintZero reaches 1.19x-1.29x the throughput of LoRAFusion (offline MILP) under online arrivals. Under bursty arrivals, it outperforms static GPU binding by 1.63x-1.67x and sustains 98.2% active GPU utilization.</p>
 <p><strong>Relevance:</strong> 9/10</p>
-<p><a href="https://arxiv.org/pdf/2611.36547">PDF</a> | <a href="https://arxiv.org/abs/2611.36547">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.15016">PDF</a> | <a href="https://arxiv.org/abs/2612.15016">arXiv</a></p>]]></content>
         <author>
-            <name>Maximilian Kleinegger</name>
+            <name>Nemo Lv</name>
         </author>
         <author>
-            <name>Dan Alistarh</name>
+            <name>Rio Yang</name>
         </author>
-        <published>2026-11-26T00:00:00.000Z</published>
+        <author>
+            <name>Nolan Ho</name>
+        </author>
+        <author>
+            <name>Steven Chiang</name>
+        </author>
+        <author>
+            <name>Kieran Liu</name>
+        </author>
+        <author>
+            <name>Atlas Zeng</name>
+        </author>
+        <author>
+            <name>Bosong Yang</name>
+        </author>
+        <author>
+            <name>Andrew Chen</name>
+        </author>
+        <author>
+            <name>Pony Ma</name>
+        </author>
+        <published>2026-12-09T00:00:00.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Manifold-Weighted Neural Networks]]></title>
-        <id>https://arxiv.org/abs/2612.07950</id>
-        <link href="https://arxiv.org/abs/2612.07950"/>
-        <updated>2026-12-04T18:44:29.000Z</updated>
-        <summary type="html"><![CDATA[We establish universal approximation for neural networks whose weight matrices take values in matrix manifolds. The nonlinear matrix manifolds considered here arise as orbits of classical Lie group actions and are embedded in an ambient space of matrices. We present a catalog of such manifolds, one that includes many well-known manifolds in geometry and physics, and that is complete in a qualified sense, namely, if one desires closed-form expressions for Riemannian optimization. Our manifolds ar]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>We establish universal approximation for neural networks whose weight matrices take values in matrix manifolds. The nonlinear matrix manifolds considered here arise as orbits of classical Lie group actions and are embedded in an ambient space of matrices. We present a catalog of such manifolds, one that includes many well-known manifolds in geometry and physics, and that is complete in a qualified sense, namely, if one desires closed-form expressions for Riemannian optimization. Our manifolds are embedded as smooth submanifolds of $\mathbb{R}^{d \times k}$, and equipped with a Lie group action that leads to closed-form expressions in terms of standard matrix functions and matrix decompositions. We emphasize that only such matrix submanifolds, but not matrix quotient manifolds, may serve as weight space for a neural network. Our centerpiece is a universal approximation theorem: For any manifold $\mathcal{M}$ in our catalog, real-valued $\mathcal{M}$-weighted ReLU networks with residual connections are $L^p(K)$-universal for every compact $K$ and every $p\in [1,\infty)$. To prove this, we introduce two sufficient conditions corresponding to distinct approximation constructions; universality follows from verifying one or the other for each $\mathcal{M}$ in our catalog. We also show that residual connections are generally indispensable for universality, i.e., manifold-weighted ResNets are generally universal, but manifold-weighted MLPs are generally not.</p>
-<p><strong>Categories:</strong> cs.LG, cs.NE</p>
+        <title type="html"><![CDATA[Milliseconds Matter: Pushing YOLO to the Limit for Real-time Object Detection]]></title>
+        <id>https://arxiv.org/abs/2612.20960</id>
+        <link href="https://arxiv.org/abs/2612.20960"/>
+        <updated>2026-12-13T16:48:36.000Z</updated>
+        <summary type="html"><![CDATA[This study focuses on optimizing object detection networks for real-time performance in edge devices, specifically targeting the YOLO family (YOLOv5, YOLOv8, and YOLOv10). Our experiments were structured into three key stages: pre-processing, model execution, and post-processing. Notable improvements include manipulations of resize and activation functions, along with transferring max-class score and index evaluations from the CPU to the NPU. These optimizations significantly accelerate the obje]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>This study focuses on optimizing object detection networks for real-time performance in edge devices, specifically targeting the YOLO family (YOLOv5, YOLOv8, and YOLOv10). Our experiments were structured into three key stages: pre-processing, model execution, and post-processing. Notable improvements include manipulations of resize and activation functions, along with transferring max-class score and index evaluations from the CPU to the NPU. These optimizations significantly accelerate the object detection process with minimal accuracy trade-offs, enhancing real-time performance, and making the system more suitable for low-latency applications, such as security and intelligent transportation systems.</p>
+<p><strong>Categories:</strong> cs.CV, cs.LG</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2612.07950">PDF</a> | <a href="https://arxiv.org/abs/2612.07950">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20960">PDF</a> | <a href="https://arxiv.org/abs/2612.20960">arXiv</a></p>]]></content>
         <author>
-            <name>Junyu Ren</name>
+            <name>Çağlayan Can Çakırgöz</name>
         </author>
         <author>
-            <name>Lek-Heng Lim</name>
+            <name>Sefa Burak Okcu</name>
         </author>
+        <author>
+            <name>Cevahir Çığla</name>
+        </author>
+        <category label="cs.CV" term="cs.CV"/>
         <category label="cs.LG" term="cs.LG"/>
-        <category label="cs.NE" term="cs.NE"/>
-        <published>2026-12-04T18:44:29.000Z</published>
+        <published>2026-12-13T16:48:36.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Minimal Sharpness of Linear Networks]]></title>
-        <id>https://arxiv.org/abs/2612.07630</id>
-        <link href="https://arxiv.org/abs/2612.07630"/>
-        <updated>2026-12-04T15:17:49.000Z</updated>
-        <summary type="html"><![CDATA[A minimum is linearly stable for gradient descent with step size $η$ only if its sharpness, the largest Hessian eigenvalue, is at most $2/η$. For linear networks with input covariance $Σ_x\succ0$, least-squares solution $M_\star\ne0$ and hidden widths at least its rank, we prove at every depth $L$ the conjecture of Mulayoff and Michaeli (2020) that the least sharpness $S_{\min}$ over the global minima equals their lower bound: $S_{\min}=2L\max_{\|x\|=1}\|Σ_x^{1/2}x\|^{2/L}\|M_\starΣ_x^{1/2}x\|^{]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>A minimum is linearly stable for gradient descent with step size $η$ only if its sharpness, the largest Hessian eigenvalue, is at most $2/η$. For linear networks with input covariance $Σ_x\succ0$, least-squares solution $M_\star\ne0$ and hidden widths at least its rank, we prove at every depth $L$ the conjecture of Mulayoff and Michaeli (2020) that the least sharpness $S_{\min}$ over the global minima equals their lower bound: $S_{\min}=2L\max_{\|x\|=1}\|Σ_x^{1/2}x\|^{2/L}\|M_\starΣ_x^{1/2}x\|^{2(L-1)/L}$, attained at an explicit global minimum. Moreover, $2/S_{\min}$ is the supremum of the step sizes at which gradient descent converges to a global minimum from a positive-measure set of initializations. Every flattest minimum amplifies the input $Σ_x^{1/2}x$ of a maximizing $x$ equally in each layer, and unequal layer gains make a global minimum strictly sharper than the flattest ones. Gradient flow preserves the balance of the layers, and the balanced minima share one sharpness $S_{\mathrm{bal}}$, which we compute. Over input covariances of condition number $κ$ and all targets, the largest ratio $S_{\mathrm{bal}}/S_{\min}$ is explicit: $\sqrtκ$ for two layers, increasing with depth to $(κ-1)/\lnκ$. For step sizes between $2/S_{\mathrm{bal}}$ and $2/S_{\min}$, gradient descent almost never converges to a global minimum near the balanced ones. We also describe all flattest minima for two layers and for one output.</p>
-<p><strong>Categories:</strong> math.OC, cs.LG, stat.ML</p>
+        <title type="html"><![CDATA[The Regular Algorithmic Capacity of the Binary Perceptron]]></title>
+        <id>https://arxiv.org/abs/2612.20896</id>
+        <link href="https://arxiv.org/abs/2612.20896"/>
+        <updated>2026-12-13T15:47:32.000Z</updated>
+        <summary type="html"><![CDATA[We derive a variational formula that determines the exact regular algorithmic capacity $α_{\mathrm{reg}}$ of the zero-margin Gaussian binary perceptron. Regularity requires dimension-independent Lipschitz approximation of the output at every fixed accuracy. At each fixed density below $α_{\mathrm{reg}}$, regular algorithms can achieve a positive margin. The optimizer also yields a deterministic polynomial-time algorithm based on spectral rounding that works throughout this range for independent ]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>We derive a variational formula that determines the exact regular algorithmic capacity $α_{\mathrm{reg}}$ of the zero-margin Gaussian binary perceptron. Regularity requires dimension-independent Lipschitz approximation of the output at every fixed accuracy. At each fixed density below $α_{\mathrm{reg}}$, regular algorithms can achieve a positive margin. The optimizer also yields a deterministic polynomial-time algorithm based on spectral rounding that works throughout this range for independent standardized uniformly subgaussian entries. A finite convex approximation computes $α_{\mathrm{reg}}$ to absolute error $\varepsilon$ in deterministic time polynomial in $1/\varepsilon$. Two certificates give $0.7624006147 \leq α_{\mathrm{reg}} &lt; 0.7624262932$. At the lower endpoint, the rounding algorithm achieves a minimum normalized margin of at least $5\times10^{-7}$ with high probability, raising the lower bound on the unrestricted polynomial-time capacity $α_{\mathrm{poly}}$ to $0.7624006147$. Restricting the variational problem to concave tests yields the strictly larger Krauth-Mezard value. Whether dropping the regularity requirement increases the polynomial-time capacity remains open. We conjecture that $α_{\mathrm{poly}}=α_{\mathrm{reg}}$.</p>
+<p><strong>Categories:</strong> cs.CC, cs.DS, cs.LG, math.PR</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2612.07630">PDF</a> | <a href="https://arxiv.org/abs/2612.07630">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20896">PDF</a> | <a href="https://arxiv.org/abs/2612.20896">arXiv</a></p>]]></content>
         <author>
-            <name>Yinghao Fang</name>
+            <name>Dong Zhang</name>
         </author>
         <author>
-            <name>Vince D Calhoun</name>
+            <name>Hao Sun</name>
         </author>
-        <author>
-            <name>Yuda Bi</name>
-        </author>
-        <category label="math.OC" term="math.OC"/>
+        <category label="cs.CC" term="cs.CC"/>
+        <category label="cs.DS" term="cs.DS"/>
         <category label="cs.LG" term="cs.LG"/>
-        <category label="stat.ML" term="stat.ML"/>
-        <published>2026-12-04T15:17:49.000Z</published>
+        <category label="math.PR" term="math.PR"/>
+        <published>2026-12-13T15:47:32.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Robust LSTM Forecasting through Iterative Outlier Cleaning]]></title>
-        <id>https://arxiv.org/abs/2612.07475</id>
-        <link href="https://arxiv.org/abs/2612.07475"/>
-        <updated>2026-12-04T13:41:22.000Z</updated>
-        <summary type="html"><![CDATA[Long short-term memory (LSTM) networks are widely used for time series forecasting, but outliers can severely degrade their performance by distorting data standardization, influencing parameter estimation, and propagating through the input windows used for prediction. We propose a robust LSTM (robLSTM) that combines median-based standardization, the Huber loss, and iterative cleaning of the observed series using one-step-ahead predictions. The cleaning relies on a redescending Hampel function an]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Long short-term memory (LSTM) networks are widely used for time series forecasting, but outliers can severely degrade their performance by distorting data standardization, influencing parameter estimation, and propagating through the input windows used for prediction. We propose a robust LSTM (robLSTM) that combines median-based standardization, the Huber loss, and iterative cleaning of the observed series using one-step-ahead predictions. The cleaning relies on a redescending Hampel function and is alternated with model training. Extensive simulations with stationary and nonstationary series show that robLSTM substantially improves forecast accuracy under additive contamination, especially when outliers occur close to the forecast origin, while matching a standard LSTM on uncontaminated data. An application to electricity load data confirms these findings and shows that the same robustification applies to gated recurrent units and temporal convolutional networks. We also study robLSTM for outlier detection, obtaining strong results for point outliers but less favorable results for persistent pattern outliers. Both the simulations and the real-data application reveal limitations under heavy-tailed innovations and sudden level shifts, where cleaning may remove genuine information. Overall, the approach offers a simple, computationally feasible way to make neural time series forecasts resistant to additive outliers.</p>
-<p><strong>Categories:</strong> cs.LG, stat.ML</p>
+        <title type="html"><![CDATA[Delta-Softmax Attention: Unbounded Recall with Key-Selective Erasure and Constant-Memory Scaling]]></title>
+        <id>https://arxiv.org/abs/2612.20844</id>
+        <link href="https://arxiv.org/abs/2612.20844"/>
+        <updated>2026-12-13T15:00:41.000Z</updated>
+        <summary type="html"><![CDATA[Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present \textbf{Delta-Softmax Attention}, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persisten]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Long-context reasoning must keep persistent facts accessible while discarding overwritten states and closed drafts. Yet append-only attention grows memory linearly, fixed-size recurrences hit a strict rank ceiling, and decaying attention variants weaken persistent facts. We present \textbf{Delta-Softmax Attention}, equipping full attention with key-selective erasure via a thresholded cosine kernel. Its interference-free erasure capacity scales exponentially with dimension while co-aged persistent facts have zero decay. Page-aligned kernels and Survival-Time RoPE convert soft decay during parallel training into physical page removal at inference, unlocking $0.0\text{ B/tok}$ $3{:}1$ hybrids and doubling the asymptotic log-slope of test-time compute scaling. Delta-Softmax solves $8\times$ super-rank overwriting and removes outdated pages at zero perplexity gap in native pretraining. For frozen models, Zero-LoRA self-distillation and Reinforcement Learning for Selective Erasure (RLSE) adapt Qwen3.5-9B with $0.38\%$ added parameters, outperforming full memory on LongBench v2 ($54.87\%$ vs.\ $53.28\%$ in $2048\text{ MB}$) and compressing $262\text{K}$-token state by $12.0\times$ to $689\text{ MB}$ at $0.0\text{ B/tok}$.</p>
+<p><strong>Categories:</strong> cs.LG, cs.AI</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2612.07475">PDF</a> | <a href="https://arxiv.org/abs/2612.07475">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20844">PDF</a> | <a href="https://arxiv.org/abs/2612.20844">arXiv</a></p>]]></content>
         <author>
-            <name>Mika Sipilä</name>
+            <name>Ping Guo</name>
         </author>
         <author>
-            <name>Christophe Croux</name>
+            <name>Tiantian Zhang</name>
         </author>
         <author>
-            <name>Klaus Nordhausen</name>
+            <name>Rui Zhang</name>
         </author>
         <author>
-            <name>Sara Taskinen</name>
-        </author>
-        <category label="cs.LG" term="cs.LG"/>
-        <category label="stat.ML" term="stat.ML"/>
-        <published>2026-12-04T13:41:22.000Z</published>
-    </entry>
-    <entry>
-        <title type="html"><![CDATA[MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale]]></title>
-        <id>https://arxiv.org/abs/2612.07395</id>
-        <link href="https://arxiv.org/abs/2612.07395"/>
-        <updated>2026-12-04T12:44:38.000Z</updated>
-        <summary type="html"><![CDATA[Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA wit]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient kernels for sparse attention, Top-k selection, and the KL loss that achieve high hardware utilization. For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4 times over MiniMax-M3 and achieves 4.48 times and 8.00 times the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.</p>
-<p><strong>Categories:</strong> cs.LG, cs.AI, cs.CL</p>
-<p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2612.07395">PDF</a> | <a href="https://arxiv.org/abs/2612.07395">arXiv</a></p>]]></content>
-        <author>
-            <name>Xunhao Lai</name>
+            <name>Xiaotian Song</name>
         </author>
         <author>
-            <name>Vito Zhang</name>
+            <name>Xi Lin</name>
         </author>
         <author>
-            <name>Yufeng Yang</name>
-        </author>
-        <author>
-            <name>Weiqi Xu</name>
-        </author>
-        <author>
-            <name>Xiaoyu He</name>
-        </author>
-        <author>
-            <name>Xiaolong Li</name>
-        </author>
-        <author>
-            <name>Yanxi Wu</name>
-        </author>
-        <author>
-            <name>Haichao Zhu</name>
-        </author>
-        <author>
-            <name>Qingliang Zhang</name>
-        </author>
-        <author>
-            <name>Da Chen</name>
-        </author>
-        <author>
-            <name>Zihang Ma</name>
-        </author>
-        <author>
-            <name>Xingyi Han</name>
-        </author>
-        <author>
-            <name>Yulong Ao</name>
-        </author>
-        <author>
-            <name>Songquan Zhu</name>
-        </author>
-        <author>
-            <name>Jinkai Hu</name>
-        </author>
-        <author>
-            <name>Zhaowu Pan</name>
-        </author>
-        <author>
-            <name>Zekun Li</name>
-        </author>
-        <author>
-            <name>Jiayao Li</name>
-        </author>
-        <author>
-            <name>Ziyao Ren</name>
-        </author>
-        <author>
-            <name>Simin Xiong</name>
-        </author>
-        <author>
-            <name>Jingkai Zhou</name>
-        </author>
-        <author>
-            <name>Haohai Sun</name>
-        </author>
-        <author>
-            <name>Pengyu Zhao</name>
+            <name>Mingxuan Yuan</name>
         </author>
         <category label="cs.LG" term="cs.LG"/>
         <category label="cs.AI" term="cs.AI"/>
+        <published>2026-12-13T15:00:41.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Digit-Budget Quantization: Cheap Weights for Hardwired Language Models]]></title>
+        <id>https://arxiv.org/abs/2612.20748</id>
+        <link href="https://arxiv.org/abs/2612.20748"/>
+        <updated>2026-12-13T13:21:10.000Z</updated>
+        <summary type="html"><![CDATA[Inference chips that build a network's weights directly into logic remove the memory wall, but they change what a weight costs: multiplying by a constant takes one adder per non-zero digit of its canonical signed-digit (CSD) form, so different values of the same bit-width have very different hardware costs. Post-training quantizers ignore this. We propose Digit-Budget Quantization (DBQ), which rounds each weight to minimize squared error plus $λ$ times its CSD digit count inside GPTQ's error-com]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Inference chips that build a network's weights directly into logic remove the memory wall, but they change what a weight costs: multiplying by a constant takes one adder per non-zero digit of its canonical signed-digit (CSD) form, so different values of the same bit-width have very different hardware costs. Post-training quantizers ignore this. We propose Digit-Budget Quantization (DBQ), which rounds each weight to minimize squared error plus $λ$ times its CSD digit count inside GPTQ's error-compensation loop, giving a single dial from accuracy to silicon cost. On four language models from 0.5B to 3B parameters, DBQ removes 26-27% of int8's digits at a WikiText-2 perplexity cost of 0.01-0.06 and 38-40% at 0.05-0.21. Synthesis of 72 circuits of real weights with logic optimization onto a 45 nm library confirms the cost model ($R^2 = 0.994$). At equal hardware cost, DBQ beats per-channel int4 in all 20 model, seed and corpus comparisons (2.6-6.1% lower perplexity). Against group-wise int4 it is level in a direct adder-tree design (-1.0% to +1.3%), and ahead by 2-5% in a design that shares multipliers between equal weights. The advantage persists under quantization-aware training.</p>
+<p><strong>Categories:</strong> cs.LG, cs.AR</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.20748">PDF</a> | <a href="https://arxiv.org/abs/2612.20748">arXiv</a></p>]]></content>
+        <author>
+            <name>Aditya Karan</name>
+        </author>
+        <category label="cs.LG" term="cs.LG"/>
+        <category label="cs.AR" term="cs.AR"/>
+        <published>2026-12-13T13:21:10.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Test-Time Training for Pretrained LLMs: An Empirical Study of Limited Fast-Weight Utilization]]></title>
+        <id>https://arxiv.org/abs/2612.20740</id>
+        <link href="https://arxiv.org/abs/2612.20740"/>
+        <updated>2026-12-13T13:12:28.000Z</updated>
+        <summary type="html"><![CDATA[Test-time training (TTT) enables a model to learn from its input context during inference by updating a subset of its parameters, effectively turning them into a form of dynamic memory. In-Place TTT extends this approach to pretrained LLMs by repurposing existing MLP parameters as fast weights through continued pretraining. Unlike dedicated memory trained from scratch, these parameters already encode useful computation, creating a tension between contextual adaptation and pretrained capabilities]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Test-time training (TTT) enables a model to learn from its input context during inference by updating a subset of its parameters, effectively turning them into a form of dynamic memory. In-Place TTT extends this approach to pretrained LLMs by repurposing existing MLP parameters as fast weights through continued pretraining. Unlike dedicated memory trained from scratch, these parameters already encode useful computation, creating a tension between contextual adaptation and pretrained capabilities. We study this tension through a detailed analysis across multiple fast-weight learning rules, varying the update objective as well as write and forget gating mechanisms. Our central finding is that In-Place TTT can alter model performance without inducing a corresponding reliance on inference-time fast-weight updates. To understand how this behavior emerges, we examine training dynamics and find that In-Place TTT progressively limits how strongly fast-weight updates alter the model's computation, through mechanisms that depend on the learning rule. Amplifying updates at inference time can leave long-context retrieval intact while degrading pretrained capabilities, suggesting that capability preservation may partly explain this suppression. We further analyze how In-Place TTT shapes context utilization: the underlying model learns to attend more strongly to relevant evidence even without fast-weight updates, whereas the write gates governing those updates become more selective and focused on query-relevant tokens despite their limited direct contribution. Together, our results highlight the challenges of turning pretrained parameters into dynamic memory without disrupting the computation they already encode.</p>
+<p><strong>Categories:</strong> cs.LG</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.20740">PDF</a> | <a href="https://arxiv.org/abs/2612.20740">arXiv</a></p>]]></content>
+        <author>
+            <name>Jiyeon Kim</name>
+        </author>
+        <author>
+            <name>Shuaichen Chang</name>
+        </author>
+        <author>
+            <name>Dongkyu Lee</name>
+        </author>
+        <author>
+            <name>Aditya Chattopadhyay</name>
+        </author>
+        <author>
+            <name>Peng Shi</name>
+        </author>
+        <author>
+            <name>Hideo Kobayashi</name>
+        </author>
+        <author>
+            <name>Yi Xiang</name>
+        </author>
+        <author>
+            <name>Luca Zancato</name>
+        </author>
+        <author>
+            <name>Jiarong Jiang</name>
+        </author>
+        <category label="cs.LG" term="cs.LG"/>
+        <published>2026-12-13T13:12:28.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Learning Multi-View Structured Prediction via Graph Proxy Networks]]></title>
+        <id>https://arxiv.org/abs/2612.20590</id>
+        <link href="https://arxiv.org/abs/2612.20590"/>
+        <updated>2026-12-13T09:43:14.000Z</updated>
+        <summary type="html"><![CDATA[Multi-view learning aims to derive comprehensive instance representations by exploiting complementarity and consistency across views or modalities. However, the inherent heterogeneity of multi-view data often makes it highly challenging for models to learn coherent patterns, thereby undermining prediction reliability. Existing methods typically impose conditional independence assumptions when modeling both sample- and view-level marginal distributions, which can yield predictions that are locall]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Multi-view learning aims to derive comprehensive instance representations by exploiting complementarity and consistency across views or modalities. However, the inherent heterogeneity of multi-view data often makes it highly challenging for models to learn coherent patterns, thereby undermining prediction reliability. Existing methods typically impose conditional independence assumptions when modeling both sample- and view-level marginal distributions, which can yield predictions that are locally plausible yet globally inconsistent. In this work, we make an attempt to formulate multi-view learning as a structured prediction problem, building upon pairwise conditional random fields. Our formulation jointly models intra- and inter-view output dependencies, ensuring globally consistent predictions in the multi-view space. Learning such a model is nontrivial, however, as it involves optimizing a maximin game with high-cost inference. Inspired by the intrinsic connection between joint and marginal distributions in Markov networks, we propose to learn a proxy problem that approximates the optimization objective, enabling efficient derivation of a near-optimal solution by directly learning networks on graphs. Extensive evaluations across diverse real-world multi-view scenarios demonstrate that our method outperforms the baselines by a large margin.</p>
+<p><strong>Categories:</strong> cs.LG</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.20590">PDF</a> | <a href="https://arxiv.org/abs/2612.20590">arXiv</a></p>]]></content>
+        <author>
+            <name>Yongquan Shi</name>
+        </author>
+        <author>
+            <name>Yueyang Pi</name>
+        </author>
+        <author>
+            <name>Weijun Huang</name>
+        </author>
+        <author>
+            <name>Canyang Wang</name>
+        </author>
+        <author>
+            <name>Jiayuan Wang</name>
+        </author>
+        <author>
+            <name>Shide Du</name>
+        </author>
+        <author>
+            <name>Shiping Wang</name>
+        </author>
+        <category label="cs.LG" term="cs.LG"/>
+        <published>2026-12-13T09:43:14.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Do Linear Layers Really Remember? Disentangling Recurrent Memory from Softmax Free-Riding in Hybrid LLMs]]></title>
+        <id>https://arxiv.org/abs/2612.20573</id>
+        <link href="https://arxiv.org/abs/2612.20573"/>
+        <updated>2026-12-13T09:22:26.000Z</updated>
+        <summary type="html"><![CDATA[Hybrid language models interleave recurrent linear layers with few softmax layers, cutting key-value (KV) cache memory by three quarters to preserve long-context accuracy. Yet existing standard evaluations leave one question untested: whether linear layers support standalone prefix retrieval or rely on retained softmax caches. Evaluating causal prefix isolation across eight distilled 75%-hybrid Qwen3-4B models and pretrained Qwen3.5-4B and Granite-4.0-H-Micro shows every model drops to zero stan]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Hybrid language models interleave recurrent linear layers with few softmax layers, cutting key-value (KV) cache memory by three quarters to preserve long-context accuracy. Yet existing standard evaluations leave one question untested: whether linear layers support standalone prefix retrieval or rely on retained softmax caches. Evaluating causal prefix isolation across eight distilled 75%-hybrid Qwen3-4B models and pretrained Qwen3.5-4B and Granite-4.0-H-Micro shows every model drops to zero standalone exact recall when softmax prefix caches are masked despite strong intact-cache accuracy. We attribute this to softmax free-riding in 75%-linear hybrids, alongside coupled path dependence in 90%-linear Granite and correlated-key cross-talk. To address this, we introduce the Covariance-Whitened Key Delta Network (CW-KDN), which allocates an online precision state across U-shaped intake and hub layers via a chunk-parallel Cholesky-Woodbury solver with cross-chunk adjoints and bounded step sizes, and Full-KV-to-Recurrent Disentangled Distillation (FK2R), which masks softmax prefixes under selective-plasticity dual-horizon anchoring. Under matched distillation, CW-KDN beats baselines at one quarter KV cache while cutting 64K memory and prefill latency below native attention. After FK2R, CW-KDN unlocks 85.2% 16-fact recall and 87.5% prefix with 75.0% 7-digit 8K RULER transfer while lifting perplexity, MMLU, and GSM8K. Our code is available at https://anonymous.4open.science/r/CW-KDN-BFFC.</p>
+<p><strong>Categories:</strong> cs.CL</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.20573">PDF</a> | <a href="https://arxiv.org/abs/2612.20573">arXiv</a></p>]]></content>
+        <author>
+            <name>Qi Lu</name>
+        </author>
+        <author>
+            <name>Shiyan Tong</name>
+        </author>
+        <author>
+            <name>Shujie Li</name>
+        </author>
+        <author>
+            <name>Sen Li</name>
+        </author>
+        <author>
+            <name>Likun Shi</name>
+        </author>
+        <author>
+            <name>Xiaolong Jiang</name>
+        </author>
         <category label="cs.CL" term="cs.CL"/>
-        <published>2026-12-04T12:44:38.000Z</published>
+        <published>2026-12-13T09:22:26.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open]]></title>
-        <id>https://arxiv.org/abs/2611.02509</id>
-        <link href="https://arxiv.org/abs/2611.02509"/>
-        <updated>2026-12-04T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Language models trained on the outputs of other models can acquire traits that those outputs never mention, such as a preference for an animal carried by lists of numbers. Such subliminal learning can pass on unwanted traits. The intuitive defence is to find and forbid the tokens through which a trait shows, but how a trait's trace behaves under such bans, and what of it a student learns, has not been resolved. We closed a trait's outlets one by one in two stress tests, a preference chain and a ]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Language models trained on the outputs of other models can acquire traits that those outputs never mention, such as a preference for an animal carried by lists of numbers. Such subliminal learning can pass on unwanted traits. The intuitive defence is to find and forbid the tokens through which a trait shows, but how a trait's trace behaves under such bans, and what of it a student learns, has not been resolved. We closed a trait's outlets one by one in two stress tests, a preference chain and a name chain, across two models, six output formats and 16 traits. Bans did not remove the trait. Much as squeezing a balloon in one place makes it bulge in another, the trait moved to wherever the format still allowed, an effect we call the balloon effect. Decomposing this transfer, which bans on surface features cannot stop, down to single heads and neurons, we show that it can be cut at the circuit that writes the trait into the output. Patching that circuit while the teacher writes numbers stopped the chains, sharply reduced the overt name leak and halved the trait passed to a student, whereas the same number of random heads produced no detectable reduction. These results give a mechanistic account of how unwanted hidden traits are transferred and a route to preventing it.</p>
+        <title type="html"><![CDATA[VoxWeave: Watertight Mesh Reconstruction via Differentiable Parametric Surfaces]]></title>
+        <id>https://arxiv.org/abs/2612.20533</id>
+        <link href="https://arxiv.org/abs/2612.20533"/>
+        <updated>2026-12-13T08:26:16.000Z</updated>
+        <summary type="html"><![CDATA[Reconstructing watertight meshes from multi-view images is essential for downstream tasks such as physical simulation, 3D printing, and industrial design. Despite substantial recent advances in 3D reconstruction, the reliable recovery of watertight meshes remains challenging. Most existing methods optimize learnable scene representations by minimizing differentiable losses. However, watertightness is inherently a discrete topological property that cannot be rigorously enforced by gradient-based ]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Reconstructing watertight meshes from multi-view images is essential for downstream tasks such as physical simulation, 3D printing, and industrial design. Despite substantial recent advances in 3D reconstruction, the reliable recovery of watertight meshes remains challenging. Most existing methods optimize learnable scene representations by minimizing differentiable losses. However, watertightness is inherently a discrete topological property that cannot be rigorously enforced by gradient-based data-driven optimization alone. To address this limitation, we present VoxWeave, a novel approach for modeling and reconstructing watertight meshes from multi-view images. VoxWeave uses a hybrid scene representation that combines the grid-aligned connectivity of occupied voxels with the local geometric expressiveness of Bézier patches. It outputs high-quality watertight meshes through a two-stage training pipeline, in which a rule-based conversion module bridges the two stages. We demonstrate that our method produces watertight meshes for all test objects, whereas no baseline method achieves. Our method also trains substantially faster and achieves reconstruction quality competitive with or superior to that of the baselines. The resulting meshes can be used directly in downstream simulation and fabrication workflows.</p>
+<p><strong>Categories:</strong> cs.CV, cs.GR</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2611.02509">PDF</a> | <a href="https://arxiv.org/abs/2611.02509">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20533">PDF</a> | <a href="https://arxiv.org/abs/2612.20533">arXiv</a></p>]]></content>
         <author>
-            <name>Keuntae Kim</name>
+            <name>Dongdong Bai</name>
         </author>
         <author>
-            <name>Yong Suk Choi</name>
+            <name>Tiantian Liu</name>
         </author>
-        <published>2026-12-04T00:00:00.000Z</published>
+        <author>
+            <name>Junyu Liu</name>
+        </author>
+        <author>
+            <name>Jupeng Luo</name>
+        </author>
+        <author>
+            <name>Chang Liu</name>
+        </author>
+        <author>
+            <name>Tianyu Huang</name>
+        </author>
+        <category label="cs.CV" term="cs.CV"/>
+        <category label="cs.GR" term="cs.GR"/>
+        <published>2026-12-13T08:26:16.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[SWGDN: Improving Gated Delta Networks with Sliding-Window Attention]]></title>
-        <id>https://arxiv.org/abs/2611.33257</id>
-        <link href="https://arxiv.org/abs/2611.33257"/>
-        <updated>2026-11-30T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Linear attention compresses historical context into a fixed-size recurrent state, reducing the computational and memory costs of long-sequence modeling. From the perspective of test-time regression (TTR), the state matrix can be viewed as an online-learned regression model, where keys and values serve as inputs and targets respectively, and queries are used to read from the model. From this perspective, the effectiveness of state learning depends not only on the update rule but also on how the k]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Linear attention compresses historical context into a fixed-size recurrent state, reducing the computational and memory costs of long-sequence modeling. From the perspective of test-time regression (TTR), the state matrix can be viewed as an online-learned regression model, where keys and values serve as inputs and targets respectively, and queries are used to read from the model. From this perspective, the effectiveness of state learning depends not only on the update rule but also on how the key-value learning pairs used for state updates are constructed. While existing work has largely focused on how the state is updated and organized, we investigate how the learning pairs used for state updates are constructed. To this end, we propose Sliding-Window Gated DeltaNet (SWGDN), which replaces short convolutions in Delta-Rule linear attention with sliding-window attention to perform content-dependent local aggregation of projected queries, keys, and values. Our experiments show that SWGDN makes the key-value pairs used in consecutive updates more similar than the baseline. The local mixing strategy can be incorporated into any Delta-Rule-based linear attention architecture without changing its state update equations or chunkwise parallel algorithms. We apply this strategy to two Delta-Rule variants, GDN2 and KDA, at the 340M-parameter scale. Experimental results demonstrate that SWGDN outperforms the original Delta-Rule baselines across multiple benchmarks.</p>
+        <title type="html"><![CDATA[LoopServe: Efficient Serving of Looped Language Models at Loop-Step Granularity]]></title>
+        <id>https://arxiv.org/abs/2612.20507</id>
+        <link href="https://arxiv.org/abs/2612.20507"/>
+        <updated>2026-12-13T07:23:08.000Z</updated>
+        <summary type="html"><![CDATA[Looped language models (LoopLMs) iterate a weight-shared Transformer block across multiple loop steps per token, and adaptive-depth decoding varies that depth per request or per token. Existing LLM serving systems schedule only at inter-token boundaries and treat each token as a black box. Preserving exact per-step semantics across diverse LoopLMs, depth modes, and step-indexed 2D KV policies forces prior systems into model-specific patches, while naive exact step batching still loses 36-76% of ]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Looped language models (LoopLMs) iterate a weight-shared Transformer block across multiple loop steps per token, and adaptive-depth decoding varies that depth per request or per token. Existing LLM serving systems schedule only at inter-token boundaries and treat each token as a black box. Preserving exact per-step semantics across diverse LoopLMs, depth modes, and step-indexed 2D KV policies forces prior systems into model-specific patches, while naive exact step batching still loses 36-76% of GPU time to coupled control, execution, and memory bubbles. We present LoopServe, a serving system that inserts a dedicated intra-token Step Layer below an unchanged Token Layer. Models bind their policies through a declarative loop specification, separating model diversity from one single-writer, host-owned Step State. Over this unified state, LoopServe coordinates a dedicated host Control Core, bucketed wave dispatch, and zero-copy 2D KV translation. Across four LoopLMs, LoopServe raises active-kernel GPU time to 77-90% and achieves 1.69x geomean capacity over unmodified fixed-depth vLLM under per-request depth, plus 1.38-1.80x under iso-accuracy early exit on dense models. Under identical adaptive criteria, it supports 2.0x geomean higher request rates than loop-sglang and 2.7x over patched vLLM at matched latency. The same system binds exact adaptive self-speculation in 15 LoopSpec lines, achieving 1.55x geomean capacity over fixed-depth vLLM and up to 23.8% higher saturation throughput than static self-speculation.</p>
+<p><strong>Categories:</strong> cs.OS, cs.LG</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2611.33257">PDF</a> | <a href="https://arxiv.org/abs/2611.33257">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20507">PDF</a> | <a href="https://arxiv.org/abs/2612.20507">arXiv</a></p>]]></content>
         <author>
-            <name>Yuchen Song</name>
+            <name>Sukmin Cho</name>
         </author>
-        <published>2026-11-30T00:00:00.000Z</published>
+        <author>
+            <name>Jihoon Kim</name>
+        </author>
+        <author>
+            <name>Seungjae Moon</name>
+        </author>
+        <author>
+            <name>Sangjin Choi</name>
+        </author>
+        <author>
+            <name>Youngjin Kwon</name>
+        </author>
+        <category label="cs.OS" term="cs.OS"/>
+        <category label="cs.LG" term="cs.LG"/>
+        <published>2026-12-13T07:23:08.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Diff4Diff: Differential Activation Quantization for Diffusion Transformers]]></title>
-        <id>https://arxiv.org/abs/2611.36272</id>
-        <link href="https://arxiv.org/abs/2611.36272"/>
-        <updated>2026-11-26T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Diffusion transformers require repeated, computationally intensive denoising evaluations, motivating low-bit weight and activation quantization. Yet low-bit activation quantization can degrade generation quality. We identify a source of this degradation in classifier-free guidance (CFG): existing quantizers process conditional and unconditional branches independently, while CFG amplifies their difference. Quantization errors enter both branches before subtraction and are amplified by the guidanc]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Diffusion transformers require repeated, computationally intensive denoising evaluations, motivating low-bit weight and activation quantization. Yet low-bit activation quantization can degrade generation quality. We identify a source of this degradation in classifier-free guidance (CFG): existing quantizers process conditional and unconditional branches independently, while CFG amplifies their difference. Quantization errors enter both branches before subtraction and are amplified by the guidance scale. We introduce Diff4Diff (D4D), a quantizer-agnostic activation transformation applied around linear projections. D4D maps paired branch activations to their mean and difference, allowing the quantizer to operate on these components before reconstructing the branches. The transformation leaves full-precision projections unchanged in exact arithmetic. D4D uses a fixed 2x2 transform and its inverse, introducing minimal computational overhead without requiring training, calibration data, or estimated statistics for the transformation. The method is compatible with different weight and activation quantizers and requires no high-precision correction path. Our evaluation on image, video, and 3D diffusion transformers shows that D4D improves fidelity to full-precision outputs when combined with existing W4A4 quantizers, reducing LPIPS by up to 11.3%, 29.6%, and 52.8% for images, videos, and rendered 3D surface normals, respectively. Fused kernels introduce less than 0.3% end-to-end latency overhead in W4A4 image and video pipelines. Code is available at https://github.com/huawei-csl/MACaQ.</p>
+        <title type="html"><![CDATA[GLaD: Global Latent Diffusion for Flexible Reasoning]]></title>
+        <id>https://arxiv.org/abs/2612.20502</id>
+        <link href="https://arxiv.org/abs/2612.20502"/>
+        <updated>2026-12-13T07:14:06.000Z</updated>
+        <summary type="html"><![CDATA[Long chain-of-thought reasoning improves LLM performance but requires slow, expensive inference, since tokens are generated one-by-one. Furthermore, autoregressive methods impose sequential generation on reasoning tasks that need not follow a linear order. Recent latent diffusion methods explore reasoning in a continuous space, but reasoning steps are still generated sequentially. We propose GLaD (Global Latent Diffusion), which learns to compress entire reasoning chains of up to 5,000 tokens in]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Long chain-of-thought reasoning improves LLM performance but requires slow, expensive inference, since tokens are generated one-by-one. Furthermore, autoregressive methods impose sequential generation on reasoning tasks that need not follow a linear order. Recent latent diffusion methods explore reasoning in a continuous space, but reasoning steps are still generated sequentially. We propose GLaD (Global Latent Diffusion), which learns to compress entire reasoning chains of up to 5,000 tokens into a small number of latent blocks (2 to 14), and then generate these latent representations in parallel with a diffusion model. GLaD also incorporates hierarchical configurations, inspired by top-down, coarse-to-fine reasoning. On Llama-3.1-8B, GLaD demonstrates not only estimated inference speedups of up to 165x, but also improved reasoning performance on most configurations compared to an autoregressive chain-of-thought baseline. These results demonstrate the potential of global latent diffusion to improve both reasoning accuracy and efficiency.</p>
+<p><strong>Categories:</strong> cs.LG</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2611.36272">PDF</a> | <a href="https://arxiv.org/abs/2611.36272">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20502">PDF</a> | <a href="https://arxiv.org/abs/2612.20502">arXiv</a></p>]]></content>
         <author>
-            <name>Philippe Bich</name>
+            <name>Anika Misra</name>
         </author>
         <author>
-            <name>Chiara Boretti</name>
+            <name>David Jurgens</name>
         </author>
-        <author>
-            <name>Hyun-Min Chang</name>
-        </author>
-        <author>
-            <name>Lukas Cavigelli</name>
-        </author>
-        <author>
-            <name>Lorenz K Muller</name>
-        </author>
-        <published>2026-11-26T00:00:00.000Z</published>
+        <category label="cs.LG" term="cs.LG"/>
+        <published>2026-12-13T07:14:06.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[LoopTitan: What Does Parameter Revisit Buy a Mixture-of-Experts?]]></title>
-        <id>https://arxiv.org/abs/2611.34821</id>
-        <link href="https://arxiv.org/abs/2611.34821"/>
-        <updated>2026-11-25T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find tha]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Looped Mixture-of-Experts (MoE) architectures revisit layer parameters across depths. This design increases effective depth without adding parameters. Recent looped MoE studies report substantial gains over the standard MoE at matched budgets (parameters, FLOPs and KV cache). However, the reported gains still confound parameter revisit with other design choices, e.g., network shape and residual scale. We ask, what does parameter revisit itself buy? Using matched non-revisit controls, we find that parameter revisit itself buys almost nothing. We argue that revisit only offers a freedom an MoE already has, i.e., trading experts for depth (more layers, fewer experts each) at fixed parameters. First, at matched budgets, we decompose the state-of-the-art looped recipe, with revisit last. A non-revisit control retains all the gain. Most comes from network shape, and the rest from residual scale. We prove this scale acts as a lower learning rate on revisited layers. This helps under AdamW's uneven layer step sizes, but disappears under Muon, which keeps them nearly equal. Second, beyond matched budgets, we evaluate revisit by adding compute at fixed parameters. One extra visit gains more than doubling the experts. Yet without revisit, a deeper standard MoE at equal parameters and compute obtains 90.2% of that gain under Muon. Overall, gains come from network shape, the optimizer and added compute, which a standard MoE can adopt. Accordingly, we propose LoopTitan-Base as a stronger MoE baseline. Under Muon, it matches the strongest looped recipe without revisit or residual scale. We open-source LoopTitan and release 17 pretrained models (including LoopTitan-Base and the control). Our experiment record is public as GitHub issues, with predictions pre-registered and the full exploration history kept. This is our Phase 1 technical report, laying the foundation for follow-up studies.</p>
+        <title type="html"><![CDATA[When Does Self-Consuming Training Match the Clean PAC Rate?]]></title>
+        <id>https://arxiv.org/abs/2612.20411</id>
+        <link href="https://arxiv.org/abs/2612.20411"/>
+        <updated>2026-12-13T04:25:53.000Z</updated>
+        <summary type="html"><![CDATA[In self-consuming training, a classifier labels some of its successor's data. We study realizable binary classification on fresh inputs with hidden label sources. For known, varying mixing and flip probabilities, we characterize the value of each observation in clean examples at error $ε$. Up to constants, the effective sample size for one release suffices for all later releases. Exact copies preserve the clean PAC rate. At fixed confidence and genuine share in $(0,1)$, a fixed positive flip rat]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>In self-consuming training, a classifier labels some of its successor's data. We study realizable binary classification on fresh inputs with hidden label sources. For known, varying mixing and flip probabilities, we characterize the value of each observation in clean examples at error $ε$. Up to constants, the effective sample size for one release suffices for all later releases. Exact copies preserve the clean PAC rate. At fixed confidence and genuine share in $(0,1)$, a fixed positive flip rate costs a factor of order $\log(1/ε)$. It also changes the consistency criterion for known shares $ρ_i$ from $\sum_iρ_i=\infty$ to $\sum_iρ_i^2=\infty$. No rule with hidden shares works on all decreasing schedules meeting this last condition.</p>
+<p><strong>Categories:</strong> cs.LG</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2611.34821">PDF</a> | <a href="https://arxiv.org/abs/2611.34821">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20411">PDF</a> | <a href="https://arxiv.org/abs/2612.20411">arXiv</a></p>]]></content>
         <author>
-            <name>Zichen Tian</name>
+            <name>Shihao Wang</name>
         </author>
         <author>
-            <name>Yudong Lu</name>
+            <name>Xueru Zhang</name>
         </author>
-        <author>
-            <name>Xuansheng Wu</name>
-        </author>
-        <author>
-            <name>Na Zou</name>
-        </author>
-        <author>
-            <name>Xia Hu</name>
-        </author>
-        <author>
-            <name>Guanchu Wang</name>
-        </author>
-        <author>
-            <name>Qianru Sun</name>
-        </author>
-        <published>2026-11-25T00:00:00.000Z</published>
+        <category label="cs.LG" term="cs.LG"/>
+        <published>2026-12-13T04:25:53.000Z</published>
     </entry>
     <entry>
-        <title type="html"><![CDATA[Native Scalable Memory Models with Transformers]]></title>
-        <id>https://arxiv.org/abs/2611.37432</id>
-        <link href="https://arxiv.org/abs/2611.37432"/>
-        <updated>2026-11-27T00:00:00.000Z</updated>
-        <summary type="html"><![CDATA[We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers. Its hierarchical memory maintains recurrent states updated from spatial features and returned through residual readouts, making persistent context an intrinsic part of the representation hierarchy. A separate hidden-state width controls memory capacity independently of backbone width and depth, while the retained state remains bounded as the input se]]></summary>
-        <content type="html"><![CDATA[<h3>原始摘要</h3><p>We introduce Memory Transformer (MeT), a novel method for native visual memory modeling that opens a new scaling dimension for vision Transformers. Its hierarchical memory maintains recurrent states updated from spatial features and returned through residual readouts, making persistent context an intrinsic part of the representation hierarchy. A separate hidden-state width controls memory capacity independently of backbone width and depth, while the retained state remains bounded as the input sequence grows. MeT reveals two complementary scaling trends: increasing memory capacity consistently improves accuracy at a fixed spatial backbone, and larger models deliver further gains at matched memory widths. Studies spanning three model sizes and fifteen capacity configurations demonstrate these gains with compact states and low computational overhead relative to same-size ViTs; per-frame latency remains nearly unchanged during memory scaling. On THUMOS14 and SSv2, MeT-Large outperforms state-of-the-art methods in accuracy, improving mAP and Top-1 accuracy over same-size ViTs by 6.69 and 26.91, respectively, with comparable parameter counts, GFLOPs, and GPU peak. Compared with TRecViT-Large, MeT-Large uses 92.7% less persistent state and provides approximately 3.0times faster causal framewise inference. MeT establishes native visual memory as an independently scalable architectural resource, opening a direct route to stronger visual models. Project page at https://hustvl.github.io/MeT.</p>
+        <title type="html"><![CDATA[CircuitPERTURB: certifying circuit claims in LLMs beyond their prompt set]]></title>
+        <id>https://arxiv.org/abs/2612.20402</id>
+        <link href="https://arxiv.org/abs/2612.20402"/>
+        <updated>2026-12-13T03:57:53.000Z</updated>
+        <summary type="html"><![CDATA[Mechanistic interpretability explains LLM behavior through circuit claims, such as ``attention head 9.9 matters more than head 10.0''. Existing techniques give each component one importance score, measured on one prompt set. Yet on an LLM's real traffic, a different component can matter more. CircuitPERTURB checks a claim on every traffic mix the request logs allow. It certifies the claim, or abstains and names what to log next. With perturbation theory from quantum physics, it predicts how the ]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Mechanistic interpretability explains LLM behavior through circuit claims, such as ``attention head 9.9 matters more than head 10.0''. Existing techniques give each component one importance score, measured on one prompt set. Yet on an LLM's real traffic, a different component can matter more. CircuitPERTURB checks a claim on every traffic mix the request logs allow. It certifies the claim, or abstains and names what to log next. With perturbation theory from quantum physics, it predicts how the pairing of clean and corrupted prompts changes a component's importance. At 7 billion parameters, its median error is 0.2--3%. We run 19 studies on dense and mixture-of-experts LLMs and vision transformers, with random, adversarial and real ChatGPT task mixes. On random and single-task mixes, activation and attribution patching name the wrong component in 16--75% of cases. Overall, CircuitPERTURB answers 87% of checkable cases, and only 0.3% are wrong.</p>
+<p><strong>Categories:</strong> cs.AI, cs.LG</p>
 <p><strong>Relevance:</strong> 8/10</p>
-<p><a href="https://arxiv.org/pdf/2611.37432">PDF</a> | <a href="https://arxiv.org/abs/2611.37432">arXiv</a></p>]]></content>
+<p><a href="https://arxiv.org/pdf/2612.20402">PDF</a> | <a href="https://arxiv.org/abs/2612.20402">arXiv</a></p>]]></content>
         <author>
-            <name>Ziyang Xu</name>
+            <name>Lang Liu</name>
         </author>
         <author>
-            <name>Lucia Cascone</name>
+            <name>Minghui Lu</name>
         </author>
         <author>
-            <name>Aniello Castiglione</name>
+            <name>Xin Heng</name>
+        </author>
+        <category label="cs.AI" term="cs.AI"/>
+        <category label="cs.LG" term="cs.LG"/>
+        <published>2026-12-13T03:57:53.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Right Name, Wrong Address: VLMs Look Up Knowledge by What They See, Not What They Say]]></title>
+        <id>https://arxiv.org/abs/2612.20371</id>
+        <link href="https://arxiv.org/abs/2612.20371"/>
+        <updated>2026-12-13T02:46:24.000Z</updated>
+        <summary type="html"><![CDATA[Fine-tuned to give an image a new name, vision-language models (VLMs) say it every time, yet Qwen3-VL-4B answers only 16.7% of follow-up questions about the entity, and 72.7% once that name is placed at the start of its answer. Standard metrics score the name, not the knowledge. VLMs look up knowledge by what they see, not what they say: retrieval runs through the address, a mid-layer representation of the perceived entity, while the name is read out downstream. In unedited models, transplanting]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Fine-tuned to give an image a new name, vision-language models (VLMs) say it every time, yet Qwen3-VL-4B answers only 16.7% of follow-up questions about the entity, and 72.7% once that name is placed at the start of its answer. Standard metrics score the name, not the knowledge. VLMs look up knowledge by what they see, not what they say: retrieval runs through the address, a mid-layer representation of the perceived entity, while the name is read out downstream. In unedited models, transplanting another entity's mid-layer image states transfers its facts, while silencing the name does not remove them. Existing editors rewrite the name, leaving the image at its old address, and standard locality on unrelated inputs misses name spillover onto look-alikes. ReAddress moves the address without name supervision, then reads the name out of it, reaching 55.9% on Qwen3-VL-4B follow-up questions and beating every weight-editing baseline there and on Gemma-3-4B.</p>
+<p><strong>Categories:</strong> cs.CL, cs.CV, cs.LG</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.20371">PDF</a> | <a href="https://arxiv.org/abs/2612.20371">arXiv</a></p>]]></content>
+        <author>
+            <name>Zhiyun Shi</name>
+        </author>
+        <category label="cs.CL" term="cs.CL"/>
+        <category label="cs.CV" term="cs.CV"/>
+        <category label="cs.LG" term="cs.LG"/>
+        <published>2026-12-13T02:46:24.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Async Attention]]></title>
+        <id>https://arxiv.org/abs/2612.13771</id>
+        <link href="https://arxiv.org/abs/2612.13771"/>
+        <updated>2026-12-03T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Long-context LLM decoding is slow and memory-intensive since layers wait for attention to read a growing KV cache that fills scarce GPU memory. We introduce asynchronous attention (async attention), which delays the use of attention outputs to later steps, taking attention off the critical path. During decode, async attention can run in parallel with subsequent layers, be batched across adjacent tokens to share KV-cache reads, or run as sparse attention/retrieval on CPU over an offloaded KV cach]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Long-context LLM decoding is slow and memory-intensive since layers wait for attention to read a growing KV cache that fills scarce GPU memory. We introduce asynchronous attention (async attention), which delays the use of attention outputs to later steps, taking attention off the critical path. During decode, async attention can run in parallel with subsequent layers, be batched across adjacent tokens to share KV-cache reads, or run as sparse attention/retrieval on CPU over an offloaded KV cache / vector database, hiding its latency while keeping GPU memory usage constant. Prefill and sequence-parallel training are not sped up. We run controlled ablations at a scale of ~12B-parameter MoEs and ~3.5T training tokens. Average accuracy drops by 0.3 percentage points. In exchange, across context lengths of 128k-10M, async attention reduces the attention decode latency by 1.9-4.9x (dense on GPU), 3.3-7.5x (sparse on GPU), and at least 52-124x (sparse on CPU).</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.13771">PDF</a> | <a href="https://arxiv.org/abs/2612.13771">arXiv</a></p>]]></content>
+        <author>
+            <name>Jonas Knupp</name>
         </author>
         <author>
-            <name>Michele Nappi</name>
+            <name>Sohir Maskey</name>
         </author>
         <author>
-            <name>Wenyu Liu</name>
+            <name>Philipp Scholl</name>
         </author>
         <author>
-            <name>Xinggang Wang</name>
+            <name>Kristian Kersting</name>
         </author>
-        <published>2026-11-27T00:00:00.000Z</published>
+        <published>2026-12-03T00:00:00.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[When Gates Block Context: Faint Visual Inputs in Multimodal Models]]></title>
+        <id>https://arxiv.org/abs/2612.15170</id>
+        <link href="https://arxiv.org/abs/2612.15170"/>
+        <updated>2026-12-09T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Adding visual supervision reshapes the gradients of a gated language model, and we ask where. Shrinking one visual input toward zero raises its answer-loss gradient by up to twenty-three orders of magnitude, yet thirteen released multimodal checkpoints respond very differently. Some recover residual scale in the first block, while others stay near the normalization floor until a later context-mixing block. The value of the current-token gate organizes this split. A SiLU or linear gate closes as ]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Adding visual supervision reshapes the gradients of a gated language model, and we ask where. Shrinking one visual input toward zero raises its answer-loss gradient by up to twenty-three orders of magnitude, yet thirteen released multimodal checkpoints respond very differently. Some recover residual scale in the first block, while others stay near the normalization floor until a later context-mixing block. The value of the current-token gate organizes this split. A SiLU or linear gate closes as the input shrinks, blocks the historical context and amplifies the gradient, whereas a sigmoid gate stays half open and recovers at once, a pattern that holds across all four readout operators we test. Restoring the forward gate value removes up to twenty orders of magnitude of the amplification, against at most five for cutting its derivative. Because a visual feature enters the shared decoder at an image-dependent position, the same collapse also decides how the gradient returns to the visual connector and to the language decoder that reads it.</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.15170">PDF</a> | <a href="https://arxiv.org/abs/2612.15170">arXiv</a></p>]]></content>
+        <author>
+            <name>Boyuan Sun</name>
+        </author>
+        <author>
+            <name>Xin Liu</name>
+        </author>
+        <author>
+            <name>Bo-Wen Yin</name>
+        </author>
+        <author>
+            <name>Modi Jin</name>
+        </author>
+        <author>
+            <name>Derek Li</name>
+        </author>
+        <author>
+            <name>Bryan Dai</name>
+        </author>
+        <author>
+            <name>Chi Liu</name>
+        </author>
+        <published>2026-12-09T00:00:00.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[How Predictable Is Expert Routing in MoE Models?]]></title>
+        <id>https://arxiv.org/abs/2612.13265</id>
+        <link href="https://arxiv.org/abs/2612.13265"/>
+        <updated>2026-12-08T14:26:19.000Z</updated>
+        <summary type="html"><![CDATA[Mixture-of-Experts (MoE) models have pushed the frontier of open language models by scaling parameters without scaling per-token compute. Many parts of an MoE system need to know which experts a token will use before the router selects them, from loading experts held in slower memory to balancing expert load and speculating on future tokens. This raises a basic question: how much of a model's future computation is already decided by its past? We formalize this question in a unified framework tha]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Mixture-of-Experts (MoE) models have pushed the frontier of open language models by scaling parameters without scaling per-token compute. Many parts of an MoE system need to know which experts a token will use before the router selects them, from loading experts held in slower memory to balancing expert load and speculating on future tokens. This raises a basic question: how much of a model's future computation is already decided by its past? We formalize this question in a unified framework that extends routing prediction from the current token to future decoding steps, and we measure how much each signal, within and across layers and steps, contributes to predicting future routing. Across sixteen MoE models, we find that (1) about 90% of expert activation is predictable for the next token, while after 64 steps it drops to only about 18%; (2) a trained predictor can recover about half of this predictability for the next step, and the remainder depends on tokens not yet sampled; and (3) prediction pays off on the edge and when planned over windows of tokens, saving 12% to 14% of modeled decode time when caching experts for a single user over a slow link.</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.13265">PDF</a> | <a href="https://arxiv.org/abs/2612.13265">arXiv</a></p>]]></content>
+        <author>
+            <name>Daize Dong</name>
+        </author>
+        <author>
+            <name>Ximeng Sun</name>
+        </author>
+        <author>
+            <name>Shwai He</name>
+        </author>
+        <author>
+            <name>Huanwei Di</name>
+        </author>
+        <author>
+            <name>Ang Li</name>
+        </author>
+        <author>
+            <name>Hongyi Wang</name>
+        </author>
+        <author>
+            <name>Jiang Liu</name>
+        </author>
+        <published>2026-12-08T14:26:19.000Z</published>
+    </entry>
+    <entry>
+        <title type="html"><![CDATA[Fantastic Tokens and Where to Edit Them: Fast, Faithful Editing with Sparse Edit Maps]]></title>
+        <id>https://arxiv.org/abs/2612.11698</id>
+        <link href="https://arxiv.org/abs/2612.11698"/>
+        <updated>2026-12-07T00:00:00.000Z</updated>
+        <summary type="html"><![CDATA[Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact. Inspired by this, we present Revelio, which edits only the tokens that should change. A map predictor, repurposed from the editing diffusion transformer, predicts a sparse edit map in a single ]]></summary>
+        <content type="html"><![CDATA[<h3>原始摘要</h3><p>Image and video editors regenerate every token, even for a local edit, so unedited content drifts and every edit pays the cost of a whole new image. We find that a local edit lives in a few latent tokens: pasting only these tokens into the input latent preserves the edit and leaves everything else intact. Inspired by this, we present Revelio, which edits only the tokens that should change. A map predictor, repurposed from the editing diffusion transformer, predicts a sparse edit map in a single forward step, and a sparse editor, fine-tuned from the same model, denoises only the marked tokens and copies the rest from the input. Unedited tokens are thus kept exactly, and compute follows the edit. Experiments on few-step and many-step image editors and a video editor show high-quality edits with 2.8 to 3.9times less diffusion transformer compute, more than prior region-skipping methods and superior content preservation. The method further enables map-guided editing and drift-free multi-turn editing.</p>
+<p><strong>Relevance:</strong> 8/10</p>
+<p><a href="https://arxiv.org/pdf/2612.11698">PDF</a> | <a href="https://arxiv.org/abs/2612.11698">arXiv</a></p>]]></content>
+        <author>
+            <name>Chih-Hao Lin</name>
+        </author>
+        <author>
+            <name>Jin Huang</name>
+        </author>
+        <author>
+            <name>Haoxiang Li</name>
+        </author>
+        <author>
+            <name>Shenlong Wang</name>
+        </author>
+        <published>2026-12-07T00:00:00.000Z</published>
     </entry>
 </feed>
